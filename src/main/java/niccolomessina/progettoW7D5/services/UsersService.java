@@ -3,12 +3,14 @@ package niccolomessina.progettoW7D5.services;
 import niccolomessina.progettoW7D5.entities.Role;
 import niccolomessina.progettoW7D5.entities.User;
 import niccolomessina.progettoW7D5.exceptions.BadRequestException;
+import niccolomessina.progettoW7D5.exceptions.NotFoundException;
 import niccolomessina.progettoW7D5.payloads.UserDTO;
 import niccolomessina.progettoW7D5.repositories.UsersRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Service
 public class UsersService {
@@ -49,5 +51,9 @@ public class UsersService {
         this.usersRepository.save(newUser);
         System.out.println("User salvato");
         return newUser;
+    }
+    public User findById(UUID id) {
+        return usersRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User non trovato"));
     }
 }

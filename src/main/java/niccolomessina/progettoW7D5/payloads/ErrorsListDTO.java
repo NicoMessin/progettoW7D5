@@ -1,4 +1,4 @@
-package niccolomessina.progettoW7D5.exceptions;
+package niccolomessina.progettoW7D5.payloads;
 
 import java.util.List;
 
