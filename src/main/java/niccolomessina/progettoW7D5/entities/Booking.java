@@ -3,12 +3,11 @@ package niccolomessina.progettoW7D5.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(
-        name = "bookings"
-)
+@Table(name = "bookings")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -31,9 +30,13 @@ public class Booking {
     @Column(nullable = false)
     private int seatsBooked;
 
+    @Column(nullable = false)
+    private LocalDate bookingDate;
+
     public Booking(User user, Event event, int seatsBooked) {
         this.user = user;
         this.event = event;
         this.seatsBooked = seatsBooked;
+        this.bookingDate = LocalDate.now();
     }
 }

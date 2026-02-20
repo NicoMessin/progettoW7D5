@@ -1,5 +1,7 @@
 package niccolomessina.progettoW7D5.exceptions;
 
+import niccolomessina.progettoW7D5.payloads.ErrorDTO;
+import niccolomessina.progettoW7D5.payloads.ErrorsListDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
