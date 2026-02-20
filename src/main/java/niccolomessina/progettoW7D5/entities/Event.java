@@ -37,9 +37,8 @@ public class Event {
     @Column(nullable = false)
     private int availableSeats;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "creator_id", nullable = false)
-    @ToString.Exclude
     private User creator;
 
     public Event(String title, String description, LocalDateTime dateTime, String location, int totalSeats, User creator) {

@@ -7,8 +7,7 @@ import java.util.UUID;
 
 @Entity
 @Table(
-        name = "bookings",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "event_id"})
+        name = "bookings"
 )
 @Getter
 @Setter
@@ -21,14 +20,12 @@ public class Booking {
     @Setter(AccessLevel.NONE)
     private UUID id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    @ToString.Exclude
     private User user;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "event_id", nullable = false)
-    @ToString.Exclude
     private Event event;
 
     @Column(nullable = false)
